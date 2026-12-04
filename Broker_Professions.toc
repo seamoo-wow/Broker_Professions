@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Broker Professions
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+## Notes: LibDataBroker plugin showing your professions and skill levels (modern profession API, Classic fallback)
+## Author: Seamoo
+## Version: 1.1
+## OptionalDeps: Broker_Everything, ChocolateBar, Titan, Bazooka
+## SavedVariables: BrokerProfessionsDB
+
+Broker_Professions.lua
