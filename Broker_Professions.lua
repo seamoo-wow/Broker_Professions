@@ -260,8 +260,24 @@ end
 function obj.OnEnter(frame) ShowMenu(frame) end
 function obj.OnLeave() end -- the watcher closes the menu when the mouse is away
 
+-- Left click opens the professions book; if this client has no such function,
+-- it opens the first profession that has a window.
+local function OpenProfessionsPane()
+  if ToggleProfessionsBook then
+    ToggleProfessionsBook()
+    return
+  end
+  for _, v in ipairs(professions) do
+    if v.rank > 0 and HasWindow(v) then
+      Open(v)
+      return
+    end
+  end
+end
+
 function obj.OnClick(frame, button)
-  if button == "RightButton" then CycleDisplay() end
+  if button == "RightButton" then CycleDisplay()
+  else OpenProfessionsPane() end
 end
 
 local f = CreateFrame("Frame")
