@@ -139,11 +139,11 @@ end
 -- skill lines that have a crafting window (built lazily from the trade skill API)
 local windowLines
 -- professions that must never be clickable: skill line IDs (Herbalism 182, Mining 186, Fishing 356, Skinning 393) and English names as fallback
-local NEVER_CLICKABLE_IDS = { [182] = true, [186] = true, [356] = true, [393] = true }
-local NEVER_CLICKABLE_NAMES = { ["Herbalism"] = true, ["Mining"] = true, ["Fishing"] = true, ["Skinning"] = true }
--- always clickable regardless of what the trade skill API reports: Cooking (185), First Aid (129), Poisons (40)
-local ALWAYS_CLICKABLE_IDS = { [185] = true, [129] = true, [40] = true }
-local ALWAYS_CLICKABLE_NAMES = { ["Cooking"] = true, ["First Aid"] = true, ["Poisons"] = true }
+local NEVER_CLICKABLE_IDS = {}
+local NEVER_CLICKABLE_NAMES = {}
+-- always clickable regardless of what the trade skill API reports: Herbalism (182), Mining (186), Fishing (356), Skinning (393), Cooking (185), First Aid (129), Poisons (40)
+local ALWAYS_CLICKABLE_IDS = { [182] = true, [186] = true, [356] = true, [393] = true, [185] = true, [129] = true, [40] = true }
+local ALWAYS_CLICKABLE_NAMES = { ["Herbalism"] = true, ["Mining"] = true, ["Fishing"] = true, ["Skinning"] = true, ["Cooking"] = true, ["First Aid"] = true, ["Poisons"] = true }
 local function HasWindow(v)
   if (v.skillLine and NEVER_CLICKABLE_IDS[v.skillLine]) or NEVER_CLICKABLE_NAMES[v.name or ""] then return false end
   if (v.skillLine and ALWAYS_CLICKABLE_IDS[v.skillLine]) or ALWAYS_CLICKABLE_NAMES[v.name or ""] then return true end
