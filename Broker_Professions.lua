@@ -105,6 +105,7 @@ local obj = LDB:NewDataObject("Professions", {
 
 local function Update()
   wipe(professions)
+  windowLines = nil -- rebuilt on demand, so windows the client reports later are clickable
   local retry = false
   if GetProfessions and GetProfessionInfo then
     retry = ScanModern()
