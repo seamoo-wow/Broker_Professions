@@ -254,6 +254,10 @@ local function ShowMenu(anchor)
   if not (MenuUtil and MenuUtil.CreateContextMenu) then return end
   menuAnchor = anchor
   menu = MenuUtil.CreateContextMenu(anchor, BuildMenu)
+  if menu and menu.ClearAllPoints and menu.SetPoint then
+    menu:ClearAllPoints()
+    menu:SetPoint("TOP", anchor, "BOTTOM", 0, -2)
+  end
   watcher.grace, watcher.t = 0, 0
   watcher:Show()
 end
